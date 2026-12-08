@@ -8,7 +8,7 @@ describe(
 	'Basic tab',
 	() => {
 		test(
-			'should select pet as Current Pet when nowPetID is set',
+			'should offer valid pet IDs and select the current pet',
 			async () => {
 				saveData.reset();
 				saveData.set({
@@ -29,6 +29,15 @@ describe(
 
 				expect(select?.value)
 					.toBe('Aslan');
+
+				const petOptions = Array.from(select?.options ?? [], option => option.value);
+
+				expect(petOptions)
+					.toEqual(expect.arrayContaining(['BallBat', 'Caric', 'CurdaGuardian', 'LightingBell', 'LightningDragonJunior', 'WildWolfKing']));
+				expect(petOptions)
+					.not.toContain('Carlic');
+				expect(petOptions)
+					.not.toContain('LightningBell');
 			}
 		);
 	}

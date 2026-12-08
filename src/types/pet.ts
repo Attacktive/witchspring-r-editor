@@ -1,6 +1,6 @@
-export const petIds: readonly PetId[] = Object.freeze(["", "Aslan", "BackPackKid", "BadRabbit", "Beshutain", "Brilion", "Carico", "Carlic", "Izon", "Justice", "LightningBell", "Necomis", "PigJunior", "Ruka", "SeedFairy", "SmallThor", "SteamGolem3", "Tialion", "Tialis", "Tialit", "WhiteFox", "ZirconiaJunior"]);
+export const petIds = Object.freeze(['', 'Aslan', 'BackPackKid', 'BadRabbit', 'BallBat', 'Beshutain', 'Brilion', 'Caric', 'Carico', 'CurdaGuardian', 'Izon', 'Justice', 'LightingBell', 'LightningDragonJunior', 'Necomis', 'PigJunior', 'Ruka', 'SeedFairy', 'SmallThor', 'SteamGolem3', 'Tialion', 'Tialis', 'Tialit', 'WhiteFox', 'WildWolfKing', 'ZirconiaJunior'] as const);
 
-export type PetId = "" | "Aslan" | "BackPackKid" | "BadRabbit" | "Beshutain" | "Brilion" | "Carico" | "Carlic" | "Izon" | "Justice" | "LightningBell" | "Necomis" | "PigJunior" | "Ruka" | "SeedFairy" | "SmallThor" | "SteamGolem3" | "Tialion" | "Tialis" | "Tialit" | "WhiteFox" | "ZirconiaJunior";
+export type PetId = (typeof petIds)[number];
 
 export interface Pet {
 	petID: PetId;
